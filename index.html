@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fé Mundial — Comparativa de Religiones y el Ateísmo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --islam:#f59e0b;
+  --cristiana:#3b82f6;
+  --ateismo:#a78bfa;
+  --nigeria:#22c55e;
+  --ortodoxa:#f43f5e;
+  --bg:#050811;
+  --glass:rgba(255,255,255,0.055);
+  --glass-border:rgba(255,255,255,0.13);
+  --text:rgba(255,255,255,0.88);
+  --muted:rgba(255,255,255,0.45);
+  --dim:rgba(255,255,255,0.25);
+}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.7;font-size:16px}
+
+/* ─ ORBS ─ */
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.35;animation:orb-drift 22s ease-in-out infinite alternate}
+.o1{width:700px;height:700px;background:radial-gradient(circle,#f59e0b,transparent 65%);top:-20%;left:-15%;animation-duration:19s}
+.o2{width:600px;height:600px;background:radial-gradient(circle,#3b82f6,transparent 65%);top:15%;right:-12%;animation-duration:25s;animation-delay:-6s}
+.o3{width:500px;height:500px;background:radial-gradient(circle,#a78bfa,transparent 65%);bottom:5%;left:5%;animation-duration:17s;animation-delay:-9s}
+.o4{width:450px;height:450px;background:radial-gradient(circle,#22c55e,transparent 65%);bottom:-10%;right:10%;animation-duration:21s;animation-delay:-13s}
+.o5{width:350px;height:350px;background:radial-gradient(circle,#f43f5e,transparent 65%);top:50%;left:45%;animation-duration:26s;animation-delay:-4s;opacity:0.22}
+@keyframes orb-drift{0%{transform:translate(0,0) scale(1)}35%{transform:translate(50px,-35px) scale(1.07)}70%{transform:translate(-30px,55px) scale(0.94)}100%{transform:translate(25px,-18px) scale(1.04)}}
+
+/* ─ NAV ─ */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:calc(100% - 32px);max-width:1180px;
+  z-index:200;display:flex;align-items:center;justify-content:space-between;
+  padding:12px 24px;border-radius:100px;
+  background:rgba(5,8,17,0.55);backdrop-filter:blur(28px) saturate(180%);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 4px 24px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.08);
+  animation:nav-in 0.8s cubic-bezier(0.16,1,0.3,1) both}
+@keyframes nav-in{from{opacity:0;transform:translateX(-50%) translateY(-18px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:-0.02em;
+  background:linear-gradient(135deg,#f59e0b,#a78bfa,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-pills{display:flex;gap:4px;flex-wrap:wrap}
+.nav-pill{padding:6px 14px;border-radius:100px;font-size:0.76rem;font-weight:500;cursor:pointer;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--dim);
+  text-decoration:none;transition:all 0.2s;letter-spacing:0.02em;white-space:nowrap}
+.nav-pill:hover{color:#fff;background:rgba(255,255,255,0.12)}
+.nav-pill.is{border-color:rgba(245,158,11,0.4);color:#fbbf24}
+.nav-pill.cr{border-color:rgba(59,130,246,0.4);color:#93c5fd}
+.nav-pill.at{border-color:rgba(167,139,250,0.4);color:#c4b5fd}
+.nav-pill.ng{border-color:rgba(34,197,94,0.4);color:#86efac}
+.nav-pill.or{border-color:rgba(244,63,94,0.4);color:#fda4af}
+
+/* ─ HERO ─ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:120px 24px 80px;position:relative;z-index:2}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:7px 18px;border-radius:100px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);
+  font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--dim);margin-bottom:28px;
+  animation:fade-up 0.7s 0.1s both}
+.hero h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,7vw,5.5rem);
+  line-height:1.0;letter-spacing:-0.04em;margin-bottom:24px;animation:fade-up 0.7s 0.22s both}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#f59e0b 0%,#f43f5e 30%,#a78bfa 60%,#22c55e 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--muted);font-size:1.1rem;max-width:620px;margin-bottom:48px;font-weight:300;animation:fade-up 0.7s 0.32s both}
+
+/* stats row */
+.hero-stats{display:flex;gap:24px;flex-wrap:wrap;justify-content:center;animation:fade-up 0.7s 0.42s both}
+.hstat{padding:20px 28px;border-radius:20px;background:var(--glass);
+  border:1px solid var(--glass-border);backdrop-filter:blur(20px);text-align:center}
+.hstat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;letter-spacing:-0.04em;line-height:1}
+.hstat-lbl{font-size:0.75rem;color:var(--muted);margin-top:4px;letter-spacing:0.05em;text-transform:uppercase}
+@keyframes fade-up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─ LAYOUT ─ */
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{position:relative;z-index:2;padding:100px 0}
+.divider{max-width:1180px;margin:0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.07),transparent)}
+.section-tag{display:inline-block;font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px;font-weight:500}
+h2.section-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.8rem,4vw,3rem);
+  letter-spacing:-0.04em;margin-bottom:16px}
+.section-intro{color:var(--muted);font-size:1rem;line-height:1.7;font-weight:300;max-width:540px}
+
+/* ─ RELIGION CARDS (overview) ─ */
+.religion-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;margin-top:56px}
+.rcard{border-radius:24px;padding:36px;position:relative;overflow:hidden;cursor:default;
+  background:rgba(255,255,255,0.04);backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,0.08);
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1),border-color 0.3s,box-shadow 0.4s}
+.rcard::before{content:'';position:absolute;inset:0;opacity:0;transition:opacity 0.4s;pointer-events:none}
+.rcard::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent)}
+.rcard:hover{transform:translateY(-5px)}
+.rcard.is::before{background:radial-gradient(circle at 40% 0%,rgba(245,158,11,0.12),transparent 55%)}
+.rcard.cr::before{background:radial-gradient(circle at 40% 0%,rgba(59,130,246,0.12),transparent 55%)}
+.rcard.at::before{background:radial-gradient(circle at 40% 0%,rgba(167,139,250,0.12),transparent 55%)}
+.rcard.ng::before{background:radial-gradient(circle at 40% 0%,rgba(34,197,94,0.12),transparent 55%)}
+.rcard.or::before{background:radial-gradient(circle at 40% 0%,rgba(244,63,94,0.12),transparent 55%)}
+.rcard:hover::before{opacity:1}
+.rcard:hover.is{border-color:rgba(245,158,11,0.3);box-shadow:0 20px 50px rgba(245,158,11,0.08)}
+.rcard:hover.cr{border-color:rgba(59,130,246,0.3);box-shadow:0 20px 50px rgba(59,130,246,0.08)}
+.rcard:hover.at{border-color:rgba(167,139,250,0.3);box-shadow:0 20px 50px rgba(167,139,250,0.08)}
+.rcard:hover.ng{border-color:rgba(34,197,94,0.3);box-shadow:0 20px 50px rgba(34,197,94,0.08)}
+.rcard:hover.or{border-color:rgba(244,63,94,0.3);box-shadow:0 20px 50px rgba(244,63,94,0.08)}
+.rcard-icon{font-size:2.2rem;margin-bottom:18px}
+.rcard-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;letter-spacing:-0.03em;margin-bottom:6px}
+.rcard-meta{font-size:0.8rem;font-weight:500;letter-spacing:0.05em;text-transform:uppercase;margin-bottom:14px;opacity:0.55}
+.rcard-desc{color:var(--muted);font-size:0.9rem;line-height:1.7;font-weight:300;margin-bottom:20px}
+.rcard-pills{display:flex;flex-wrap:wrap;gap:6px}
+.rpill{padding:5px 12px;border-radius:100px;font-size:0.73rem;font-weight:500}
+.is .rpill{background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:#fbbf24}
+.cr .rpill{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#93c5fd}
+.at .rpill{background:rgba(167,139,250,0.1);border:1px solid rgba(167,139,250,0.25);color:#c4b5fd}
+.ng .rpill{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#86efac}
+.or .rpill{background:rgba(244,63,94,0.1);border:1px solid rgba(244,63,94,0.25);color:#fda4af}
+.rcard-stat{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:baseline;gap:8px}
+.rstat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:2rem;letter-spacing:-0.04em}
+.is .rstat-num{color:#f59e0b}
+.cr .rstat-num{color:#3b82f6}
+.at .rstat-num{color:#a78bfa}
+.ng .rstat-num{color:#22c55e}
+.or .rstat-num{color:#f43f5e}
+.rstat-lbl{font-size:0.8rem;color:var(--muted)}
+
+/* ─ DEEP DIVES ─ */
+.deep{margin-top:72px}
+.deep-header{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+.deep-icon{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0}
+.deep-h{font-family:'Syne',sans-serif;font-weight:800;font-size:1.6rem;letter-spacing:-0.04em}
+.deep-sub{color:var(--muted);font-size:0.85rem;font-weight:300}
+
+.is .deep-icon{background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25)}
+.cr .deep-icon{background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25)}
+.at .deep-icon{background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.25)}
+.ng .deep-icon{background:rgba(34,197,94,0.12);border:1px solid rgba(34,197,94,0.25)}
+.or .deep-icon{background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.25)}
+
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:24px}
+.ibox{border-radius:20px;padding:28px;
+  background:rgba(255,255,255,0.04);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,0.07);
+  transition:border-color 0.25s}
+.ibox-title{font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;font-weight:500}
+.ibox-body{font-size:0.88rem;color:rgba(255,255,255,0.75);line-height:1.7}
+.ibox-body strong{font-weight:500;color:#fff}
+
+.is .ibox:hover{border-color:rgba(245,158,11,0.25)}
+.cr .ibox:hover{border-color:rgba(59,130,246,0.25)}
+.at .ibox:hover{border-color:rgba(167,139,250,0.25)}
+.ng .ibox:hover{border-color:rgba(34,197,94,0.25)}
+.or .ibox:hover{border-color:rgba(244,63,94,0.25)}
+
+.quote-box{border-radius:20px;padding:32px;margin-bottom:24px;
+  background:rgba(255,255,255,0.04);backdrop-filter:blur(16px);
+  border-left:3px solid;border-top:1px solid rgba(255,255,255,0.07);
+  border-right:1px solid rgba(255,255,255,0.07);border-bottom:1px solid rgba(255,255,255,0.07)}
+.is .quote-box{border-left-color:#f59e0b}
+.cr .quote-box{border-left-color:#3b82f6}
+.at .quote-box{border-left-color:#a78bfa}
+.ng .quote-box{border-left-color:#22c55e}
+.or .quote-box{border-left-color:#f43f5e}
+.quote-text{font-size:1rem;line-height:1.75;font-weight:300;font-style:italic;color:rgba(255,255,255,0.7);margin-bottom:10px}
+.quote-src{font-size:0.78rem;color:var(--dim);font-weight:500;letter-spacing:0.04em}
+
+.belief-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:24px}
+.belief-item{border-radius:16px;padding:20px;
+  background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07)}
+.belief-label{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--dim);margin-bottom:6px}
+.belief-val{font-size:0.88rem;color:var(--text)}
+
+/* ─ COMPARISON TABLE ─ */
+.comp-section{background:transparent}
+.comp-scroll{overflow-x:auto;margin-top:48px;border-radius:24px;
+  border:1px solid rgba(255,255,255,0.08);backdrop-filter:blur(20px)}
+table.comp{width:100%;border-collapse:collapse;min-width:900px}
+table.comp th{padding:18px 20px;text-align:left;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;
+  color:var(--dim);border-bottom:1px solid rgba(255,255,255,0.07);background:rgba(255,255,255,0.04);font-weight:500}
+table.comp th:first-child{font-size:0.8rem;color:var(--muted);min-width:180px}
+table.comp td{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.05);font-size:0.88rem;
+  color:rgba(255,255,255,0.7);vertical-align:top}
+table.comp tr:last-child td{border-bottom:none}
+table.comp tr:hover td{background:rgba(255,255,255,0.03)}
+table.comp td:first-child{font-weight:500;color:var(--text)}
+.ct-is{color:#fbbf24}
+.ct-cr{color:#93c5fd}
+.ct-at{color:#c4b5fd}
+.ct-ng{color:#86efac}
+.ct-or{color:#fda4af}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.dot-is{background:#f59e0b}.dot-cr{background:#3b82f6}.dot-at{background:#a78bfa}.dot-ng{background:#22c55e}.dot-or{background:#f43f5e}
+
+/* ─ POPULATION BAR ─ */
+.pop-section{margin-top:72px}
+.bar-list{display:flex;flex-direction:column;gap:18px;margin-top:36px}
+.bar-item{display:flex;align-items:center;gap:16px}
+.bar-label{width:200px;flex-shrink:0;font-size:0.9rem}
+.bar-track{flex:1;height:10px;background:rgba(255,255,255,0.06);border-radius:100px;overflow:hidden}
+.bar-fill{height:100%;border-radius:100px;transition:width 1.2s cubic-bezier(0.16,1,0.3,1)}
+.bar-num{width:100px;font-size:0.85rem;color:var(--muted);text-align:right;flex-shrink:0}
+
+/* ─ TIMELINE ─ */
+.timeline{margin-top:36px;position:relative;padding-left:24px}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:rgba(255,255,255,0.08)}
+.tl-item{position:relative;padding:0 0 32px 28px}
+.tl-item::before{content:'';position:absolute;left:-5px;top:6px;width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,0.2);border:2px solid rgba(255,255,255,0.3)}
+.tl-year{font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.04em;margin-bottom:4px}
+.tl-text{font-size:0.87rem;color:var(--muted);line-height:1.65}
+
+/* ─ SACRED TEXTS BOX ─ */
+.texts-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px}
+.text-card{border-radius:18px;padding:24px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03)}
+.text-name{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:4px}
+.text-rel{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;opacity:0.5}
+.text-desc{font-size:0.83rem;color:var(--muted);line-height:1.65}
+
+/* ─ AFTER DEATH ─ */
+.after-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:36px}
+.after-card{border-radius:18px;padding:26px;border:1px solid rgba(255,255,255,0.08);background:rgba(255,255,255,0.03);text-align:center}
+.after-icon{font-size:2rem;margin-bottom:12px}
+.after-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.9rem;margin-bottom:8px}
+.after-desc{font-size:0.82rem;color:var(--muted);line-height:1.65}
+
+/* ─ FOOTER ─ */
+footer{position:relative;z-index:2;padding:48px 24px;text-align:center;border-top:1px solid rgba(255,255,255,0.06)}
+.footer-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;
+  background:linear-gradient(135deg,#f59e0b,#a78bfa,#22c55e);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px}
+.footer-src{font-size:0.78rem;color:var(--dim);max-width:700px;margin:0 auto;line-height:1.8}
+
+/* ─ REVEAL ─ */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.65s ease,transform 0.65s cubic-bezier(0.16,1,0.3,1)}
+.reveal.in{opacity:1;transform:none}
+.delay-1{transition-delay:0.08s}.delay-2{transition-delay:0.16s}.delay-3{transition-delay:0.24s}.delay-4{transition-delay:0.32s}.delay-5{transition-delay:0.4s}
+
+/* ─ SECTION ACCENTS ─ */
+#islam .section-tag{color:#fbbf24}
+#cristiana .section-tag{color:#93c5fd}
+#ateismo .section-tag{color:#c4b5fd}
+#nigeria .section-tag{color:#86efac}
+#ortodoxa .section-tag{color:#fda4af}
+
+@media(max-width:768px){
+  .nav-pills{display:none}
+  .religion-grid{grid-template-columns:1fr}
+  .info-grid{grid-template-columns:1fr}
+  .belief-row{grid-template-columns:1fr 1fr}
+  table.comp{font-size:0.8rem}
+  .bar-label{width:130px}
+  .bar-num{width:70px}
+}
+</style>
+</head>
+<body>
+
+<div class="scene">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <div class="orb o4"></div><div class="orb o5"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">FÉ MUNDIAL</div>
+  <div class="nav-pills">
+    <a href="#islam" class="nav-pill is">☪ Islam</a>
+    <a href="#cristiana" class="nav-pill cr">✝ Cristiana</a>
+    <a href="#ateismo" class="nav-pill at">⚛ Ateísmo</a>
+    <a href="#nigeria" class="nav-pill ng">⊕ Nigeria</a>
+    <a href="#ortodoxa" class="nav-pill or">☦ Ortodoxa</a>
+    <a href="#comparativa" class="nav-pill">⊞ Comparativa</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Comparativa global · 2024–2026</div>
+  <h1>5 visiones del<br><em>mundo y el más allá</em></h1>
+  <p class="hero-sub">Islam, Cristianismo, Ateísmo, Religión Tradicional de Nigeria y Ortodoxia Oriental: historia, creencias, datos y diferencias explicadas a fondo.</p>
+  <div class="hero-stats">
+    <div class="hstat" style="border-color:rgba(245,158,11,0.25)">
+      <div class="hstat-num" style="color:#f59e0b">2.000M</div>
+      <div class="hstat-lbl">Musulmanes</div>
+    </div>
+    <div class="hstat" style="border-color:rgba(59,130,246,0.25)">
+      <div class="hstat-num" style="color:#3b82f6">2.600M</div>
+      <div class="hstat-lbl">Cristianos</div>
+    </div>
+    <div class="hstat" style="border-color:rgba(167,139,250,0.25)">
+      <div class="hstat-num" style="color:#a78bfa">~1.100M</div>
+      <div class="hstat-lbl">No creyentes</div>
+    </div>
+    <div class="hstat" style="border-color:rgba(34,197,94,0.25)">
+      <div class="hstat-num" style="color:#22c55e">100M+</div>
+      <div class="hstat-lbl">Rel. tradicional</div>
+    </div>
+    <div class="hstat" style="border-color:rgba(244,63,94,0.25)">
+      <div class="hstat-num" style="color:#f43f5e">260M</div>
+      <div class="hstat-lbl">Ortodoxos</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OVERVIEW CARDS -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-tag" style="color:var(--muted)">Panorama general</span>
+      <h2 class="section-title">Las 5 tradiciones</h2>
+      <p class="section-intro">Un primer vistazo a cada sistema de creencias — su escala, origen y carácter esencial.</p>
+    </div>
+    <div class="religion-grid">
+
+      <div class="rcard is reveal delay-1">
+        <div class="rcard-icon">☪️</div>
+        <div class="rcard-name">Islam</div>
+        <div class="rcard-meta">610 d.C. · Arabia · Monoteísta</div>
+        <div class="rcard-desc">La segunda religión más grande del mundo. Fundada por el Profeta Mahoma en la Meca, proclama la sumisión total a Alá. Sus seguidores, los musulmanes, se guían por el Corán y los hadices.</div>
+        <div class="rcard-pills">
+          <span class="rpill">Monoteísmo estricto</span>
+          <span class="rpill">5 Pilares</span>
+          <span class="rpill">Corán</span>
+          <span class="rpill">Sunní / Chií</span>
+        </div>
+        <div class="rcard-stat"><span class="rstat-num">26%</span><span class="rstat-lbl">de la población mundial · ~2.000 millones</span></div>
+      </div>
+
+      <div class="rcard cr reveal delay-2">
+        <div class="rcard-icon">✝️</div>
+        <div class="rcard-name">Cristianismo</div>
+        <div class="rcard-meta">~33 d.C. · Oriente Medio · Trinitario</div>
+        <div class="rcard-desc">La religión más extendida del mundo. Centrada en Jesucristo como Salvador y Mesías. La Biblia es su texto sagrado, y se organiza en más de 47,000 denominaciones distintas.</div>
+        <div class="rcard-pills">
+          <span class="rpill">Trinidad</span>
+          <span class="rpill">Resurrección</span>
+          <span class="rpill">Biblia</span>
+          <span class="rpill">47,000 denominaciones</span>
+        </div>
+        <div class="rcard-stat"><span class="rstat-num">32%</span><span class="rstat-lbl">de la población mundial · ~2.600 millones</span></div>
+      </div>
+
+      <div class="rcard at reveal delay-3">
+        <div class="rcard-icon">⚛️</div>
+        <div class="rcard-name">Ateísmo</div>
+        <div class="rcard-meta">Antigüedad / Ilustración · Global · No teísta</div>
+        <div class="rcard-desc">Ausencia de creencia en dioses o seres divinos. No es una religión, sino una postura filosófica y epistémica. Coexiste con el humanismo secular, el agnosticismo y el escepticismo científico.</div>
+        <div class="rcard-pills">
+          <span class="rpill">Razón empírica</span>
+          <span class="rpill">Humanismo</span>
+          <span class="rpill">Laicismo</span>
+          <span class="rpill">Escepticismo</span>
+        </div>
+        <div class="rcard-stat"><span class="rstat-num">~7%</span><span class="rstat-lbl">ateos/agnósticos declarados · 500–1.100M</span></div>
+      </div>
+
+      <div class="rcard ng reveal delay-4">
+        <div class="rcard-icon">🌿</div>
+        <div class="rcard-name">Religión Nigeriana</div>
+        <div class="rcard-meta">Milenaria · África occidental · Politeísta</div>
+        <div class="rcard-desc">Un vasto sistema de tradiciones espirituales de los pueblos Yorùbá, Igbo, Hausa y otros. Incluye veneración de ancestros, Orishas, Ifá y el concepto de Ashe como fuerza vital universal.</div>
+        <div class="rcard-pills">
+          <span class="rpill">Orishas</span>
+          <span class="rpill">Ifá / Oráculo</span>
+          <span class="rpill">Ancestros</span>
+          <span class="rpill">Olodumare</span>
+        </div>
+        <div class="rcard-stat"><span class="rstat-num">100M+</span><span class="rstat-lbl">practicantes globales (incl. diáspora)</span></div>
+      </div>
+
+      <div class="rcard or reveal delay-5">
+        <div class="rcard-icon">☦️</div>
+        <div class="rcard-name">Ortodoxia Oriental</div>
+        <div class="rcard-meta">1054 d.C. · Constantinopla · Cristiana</div>
+        <div class="rcard-desc">La segunda denominación cristiana más grande. Se separó de Roma en el Gran Cisma de 1054. Guarda las tradiciones de los 7 Concilios Ecuménicos. Su corazón late en Rusia, Grecia y Europa del Este.</div>
+        <div class="rcard-pills">
+          <span class="rpill">Theosis</span>
+          <span class="rpill">Liturgia divina</span>
+          <span class="rpill">Iconos</span>
+          <span class="rpill">15 Iglesias autóc.</span>
+        </div>
+        <div class="rcard-stat"><span class="rstat-num">260M</span><span class="rstat-lbl">creyentes · ~12% del total cristiano</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════ ISLAM ════════════ -->
+<section id="islam">
+  <div class="wrap">
+    <div class="is reveal">
+      <span class="section-tag">☪ Islam</span>
+      <h2 class="section-title">La sumisión a Alá</h2>
+      <p class="section-intro">Islam significa "rendición" o "sumisión" a la voluntad de Dios. Es la religión de mayor crecimiento en el planeta, con presencia en casi todos los países.</p>
+    </div>
+
+    <div class="deep is">
+      <!-- Historia -->
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#fbbf24;letter-spacing:-0.02em">📜 Historia y origen</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year" style="color:#f59e0b">610 d.C.</div><div class="tl-text">El Profeta Mahoma recibe la primera revelación del arcángel Gabriel en la cueva de Hira, cerca de La Meca. Estas revelaciones formarán el Corán.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f59e0b">622 d.C. — La Hégira</div><div class="tl-text">Mahoma y sus seguidores emigran de La Meca a Medina. Este evento marca el año cero del calendario islámico. En Medina, el islam se consolida como comunidad política y espiritual.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f59e0b">632 d.C.</div><div class="tl-text">Muerte del Profeta Mahoma. Le suceden los Califas Rashidun ("bien guiados"). El islam se expande rápidamente por Arabia, Persia, Siria y Egipto.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f59e0b">632–661 — Gran Cisma</div><div class="tl-text">Discordias sobre la sucesión generan la división entre <strong>sunníes</strong> (85–90% actual) y <strong>chiíes</strong> (10–15%). Los sunníes siguen la comunidad; los chiíes, la línea de Alí.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f59e0b">Edad de Oro · 750–1258</div><div class="tl-text">El Califato Abasí convierte Bagdad en el centro intelectual del mundo: matemáticas, astronomía, medicina y filosofía florecen. El álgebra, el algoritmo y el cero árabe llegan a Europa.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f59e0b">Hoy · 2024</div><div class="tl-text">~2.000 millones de musulmanes en 49 países de mayoría islámica. Indonesia tiene más musulmanes que todo el Medio Oriente junto. Nigeria se convirtió en país de mayoría musulmana en 2024.</div></div>
+        </div>
+      </div>
+
+      <!-- Creencias clave -->
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#fbbf24;letter-spacing:-0.02em">🕌 Los 5 Pilares del Islam</h3>
+        <div class="info-grid">
+          <div class="ibox"><div class="ibox-title">1 · Shahada</div><div class="ibox-body">La profesión de fe: <strong>"No hay más Dios que Alá, y Mahoma es su mensajero."</strong> Pronunciarla de corazón te convierte en musulmán.</div></div>
+          <div class="ibox"><div class="ibox-title">2 · Salat (oración)</div><div class="ibox-body">Rezar <strong>5 veces al día</strong> (Fajr, Dhuhr, Asr, Maghrib, Isha), siempre orientados hacia La Meca. La oración del viernes en la mezquita es especialmente importante.</div></div>
+          <div class="ibox"><div class="ibox-title">3 · Zakat (limosna)</div><div class="ibox-body">Dar el <strong>2,5% de la riqueza acumulada</strong> a los pobres. Es un deber religioso que purifica el alma y redistribuye la riqueza.</div></div>
+          <div class="ibox"><div class="ibox-title">4 · Sawm (ayuno)</div><div class="ibox-body">Ayunar durante el mes de <strong>Ramadán</strong>: sin comida, bebida ni relaciones íntimas desde el amanecer hasta la puesta del sol. Termina con el Eid al-Fitr.</div></div>
+          <div class="ibox"><div class="ibox-title">5 · Hajj (peregrinación)</div><div class="ibox-body">Todo musulmán capaz física y económicamente debe peregrinar a <strong>La Meca al menos una vez</strong> en su vida. Cada año acuden ~2,5 millones de personas.</div></div>
+          <div class="ibox"><div class="ibox-title">Los 6 Artículos de Fe</div><div class="ibox-body">Fe en: <strong>Alá</strong> (un solo Dios) · Los Ángeles · Los Libros revelados · Los Profetas (Adán, Moisés, Jesús, Mahoma) · El Día del Juicio · El Destino (Qadar).</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="quote-box is">
+          <div class="quote-text">"La tinta del sabio es más sagrada que la sangre del mártir." — Hadiz atribuido al Profeta Mahoma. Refleja la enorme valoración del conocimiento en el islam clásico.</div>
+          <div class="quote-src">Fuente: Hadiz / tradición islámica</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:32px 0 16px;color:#fbbf24;letter-spacing:-0.02em">📊 Datos y estadísticas clave</h3>
+        <div class="belief-row">
+          <div class="belief-item"><div class="belief-label">Texto sagrado</div><div class="belief-val">El Corán (114 suras) + Hadices</div></div>
+          <div class="belief-item"><div class="belief-label">Lugar de culto</div><div class="belief-val">Mezquita (Masjid)</div></div>
+          <div class="belief-item"><div class="belief-label">Figura central</div><div class="belief-val">Mahoma, último profeta</div></div>
+          <div class="belief-item"><div class="belief-label">Visión de Dios</div><div class="belief-val">Monoteísmo estricto (Tawhid). Alá no tiene forma ni hijos.</div></div>
+          <div class="belief-item"><div class="belief-label">Vida tras la muerte</div><div class="belief-val">Paraíso (Janna) o Infierno (Jahannam) según obras y fe</div></div>
+          <div class="belief-item"><div class="belief-label">País con más fieles</div><div class="belief-val">Indonesia (13% de todos los musulmanes del mundo)</div></div>
+          <div class="belief-item"><div class="belief-label">Crecimiento</div><div class="belief-value">Religión de más rápido crecimiento. ~3M conversiones/año</div></div>
+          <div class="belief-item"><div class="belief-label">Ley islámica</div><div class="belief-val">Sharia (apoyada por mayorías en Afganistán 99%, Irak 91%, Pakistán 84%)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════ CRISTIANISMO ════════════ -->
+<section id="cristiana">
+  <div class="wrap">
+    <div class="cr reveal">
+      <span class="section-tag">✝ Cristianismo</span>
+      <h2 class="section-title">La fe en Cristo</h2>
+      <p class="section-intro">La religión más grande del mundo por número de adherentes. Centrada en la vida, muerte y resurrección de Jesucristo. Extraordinariamente diversa con 47,000 denominaciones.</p>
+    </div>
+
+    <div class="deep cr">
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#93c5fd;letter-spacing:-0.02em">📜 Historia y ramificaciones</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year" style="color:#3b82f6">~4 a.C. – 33 d.C.</div><div class="tl-text">Vida de Jesús de Nazaret en Palestina. Ministerio público, enseñanzas, milagros. Crucifixión bajo Poncio Pilato y, según la fe cristiana, resurrección al tercer día.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#3b82f6">50–100 d.C.</div><div class="tl-text">Los apóstoles y Pablo de Tarso difunden el evangelio por el Imperio Romano y más allá. Se escriben los evangelios y epístolas del Nuevo Testamento.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#3b82f6">325 d.C. — Concilio de Nicea</div><div class="tl-text">El Emperador Constantino convoca el primer Concilio ecuménico. Se define la naturaleza divina de Cristo y se aprueba el Credo Niceno, base teológica del cristianismo universal.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#3b82f6">1054 — Gran Cisma</div><div class="tl-text">Ruptura definitiva entre Roma (Catolicismo) y Constantinopla (Ortodoxia). Diferencias teológicas (filioque), políticas y culturales dividen la iglesia por primera vez.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#3b82f6">1517 — Reforma Protestante</div><div class="tl-text">Martín Lutero publica sus 95 tesis. Nacen el luteranismo, el calvinismo y miles de denominaciones protestantes. La Biblia se traduce a lenguas vernáculas.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#3b82f6">Hoy · 2024</div><div class="tl-text">2.600 millones de cristianos (32% del mundo). África superó a Europa en número de creyentes en 2018 con 734M. El 69% de los cristianos vive ahora en el Sur Global. Proyección: 3.000M antes de 2050.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#93c5fd;letter-spacing:-0.02em">⛪ Las grandes ramas</h3>
+        <div class="info-grid">
+          <div class="ibox"><div class="ibox-title">Catolicismo · 1.300M</div><div class="ibox-body">La mayor denominación. Liderada por el <strong>Papa en Roma</strong>. 7 Sacramentos, veneración de María, doctrina del Purgatorio, infalibilidad papal. Fuerte en Europa, América Latina y África.</div></div>
+          <div class="ibox"><div class="ibox-title">Protestantismo · 616M</div><div class="ibox-body">Surge en la Reforma del s.XVI. Énfasis en la <strong>sola escritura, sola fe, sola gracia</strong>. Incluye luteranos, baptistas, metodistas, presbiterianos, y creciendo más: pentecostales y evangélicos.</div></div>
+          <div class="ibox"><div class="ibox-title">Pentecostales / Carismáticos · 663M</div><div class="ibox-body">El segmento de más rápido crecimiento. Énfasis en el <strong>Espíritu Santo, hablar en lenguas, sanaciones</strong>. Domina en África Subsahariana, América Latina y partes de Asia.</div></div>
+          <div class="ibox"><div class="ibox-title">Evangelismo · 420M</div><div class="ibox-body">Subramo del protestantismo. Énfasis en la <strong>conversión personal y la evangelización</strong>. Creciendo al 1.66% anual. Muy influyente en EE.UU., Nigeria, Brasil y Corea del Sur.</div></div>
+          <div class="ibox"><div class="ibox-title">Independientes · 470M</div><div class="ibox-body">El grupo de <strong>mayor crecimiento</strong> (1.96%/año). Iglesias no denominacionales, indígenas africanas, movimientos asiáticos que no encajan en las categorías históricas clásicas.</div></div>
+          <div class="ibox"><div class="ibox-title">Ortodoxa Oriental · 260M</div><div class="ibox-body">Separada en 1054. Ver su sección específica. Predomina en Rusia, Grecia, Etiopía, Rumanía y el Medio Oriente cristiano.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="quote-box cr">
+          <div class="quote-text">"Amarás a tu prójimo como a ti mismo." — Jesús de Nazaret (Mateo 22:39). Este mandamiento resume el núcleo ético del mensaje cristiano.</div>
+          <div class="quote-src">Fuente: Biblia — Nuevo Testamento</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="belief-row">
+          <div class="belief-item"><div class="belief-label">Texto sagrado</div><div class="belief-val">La Biblia (AT + NT) · ~66 libros canónicos (varía por tradición)</div></div>
+          <div class="belief-item"><div class="belief-label">Concepto de Dios</div><div class="belief-val">Trinidad: Padre, Hijo y Espíritu Santo — un solo Dios en tres personas</div></div>
+          <div class="belief-item"><div class="belief-label">Salvación</div><div class="belief-val">Por fe en Cristo (protestantes) + sacramentos (católicos/ortodoxos)</div></div>
+          <div class="belief-item"><div class="belief-label">Vida tras la muerte</div><div class="belief-val">Cielo, Infierno (y Purgatorio en catolicismo). Resurrección corporal final.</div></div>
+          <div class="belief-item"><div class="belief-label">Lugar de culto</div><div class="belief-val">Iglesia / Catedral / Basílica / Templo</div></div>
+          <div class="belief-item"><div class="belief-label">País más cristiano</div><div class="belief-val">EE.UU. con 248M, seguido de Brasil y México</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════ ATEÍSMO ════════════ -->
+<section id="ateismo">
+  <div class="wrap">
+    <div class="at reveal">
+      <span class="section-tag">⚛ Ateísmo</span>
+      <h2 class="section-title">Razón sin deidades</h2>
+      <p class="section-intro">El ateísmo no es una religión ni un movimiento organizado, sino la ausencia de creencia en dioses. Sus raíces van desde la antigüedad clásica hasta la Ilustración del siglo XVIII.</p>
+    </div>
+
+    <div class="deep at">
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#c4b5fd;letter-spacing:-0.02em">📜 Historia del pensamiento ateo</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year" style="color:#a78bfa">s. V a.C. — Grecia antigua</div><div class="tl-text">Filósofos como Demócrito y Epicuro cuestionan la intervención divina. La escuela filosófica atomista propone explicaciones materiales del universo sin necesidad de dioses.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#a78bfa">s. XVII–XVIII — Ilustración</div><div class="tl-text">Voltaire, Hume, Diderot y La Mettrie articulan argumentos racionales contra la religión. La revolución científica (Newton, Galileo) da argumentos al escepticismo. El término "ateísta" se empieza a usar.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#a78bfa">s. XIX — Crítica sistemática</div><div class="tl-text">Karl Marx: "La religión es el opio del pueblo." Charles Darwin publica el Origen de las Especies (1859), proveyendo una explicación natural a la diversidad de la vida. Nietzsche declara "Dios ha muerto."</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#a78bfa">s. XX — Ateísmo de Estado</div><div class="tl-text">La URSS promueve el ateísmo oficialmente. China bajo el Partido Comunista hace lo mismo. El ateísmo alcanza su pico histórico en 1970 con ~165 millones de ateos declarados.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#a78bfa">s. XXI — Nuevo Ateísmo</div><div class="tl-text">Richard Dawkins, Christopher Hitchens, Sam Harris y Daniel Dennett ("Los Cuatro Jinetes") divulgan el ateísmo científico. El ateísmo crece en Europa occidental y EE.UU., pero cae globalmente.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#a78bfa">2024 — Tendencia global</div><div class="tl-text">Los ateos declarados suman ~146M (bajando desde 147M en 2020). Sin embargo, los <em>no afiliados</em> (agnósticos + sin religión) superan los 1.100M. El 78% de los no religiosos viven en Asia-Pacífico, mayormente China.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#c4b5fd;letter-spacing:-0.02em">🧠 Tipos de ateísmo y posiciones relacionadas</h3>
+        <div class="info-grid">
+          <div class="ibox"><div class="ibox-title">Ateísmo fuerte (positivo)</div><div class="ibox-body">Afirmación activa de que <strong>los dioses no existen</strong>. Posición filosófica que requiere argumentación y evidencia. Es la forma más frecuente en debates académicos.</div></div>
+          <div class="ibox"><div class="ibox-title">Ateísmo débil (negativo)</div><div class="ibox-body">Simple <strong>ausencia de creencia</strong> en dioses, sin afirmar positivamente su no existencia. La mayoría de los "ateos cotidianos" encajarían aquí, incluyendo bebés.</div></div>
+          <div class="ibox"><div class="ibox-title">Agnosticismo</div><div class="ibox-body">La existencia de Dios es <strong>desconocida o incognoscible</strong>. T.H. Huxley acuñó el término en 1869. No contradice al ateísmo: se pueden ser ambos a la vez.</div></div>
+          <div class="ibox"><div class="ibox-title">Humanismo secular</div><div class="ibox-body">Sistema ético basado en <strong>valores humanos, ciencia y razón</strong>, sin referencia religiosa. Promueve la dignidad humana, los derechos y la filosofía natural.</div></div>
+          <div class="ibox"><div class="ibox-title">Escepticismo científico</div><div class="ibox-body">Exige <strong>evidencia empírica</strong> para aceptar cualquier afirmación. La falta de evidencia de deidades es razón suficiente para no creer en ellos.</div></div>
+          <div class="ibox"><div class="ibox-title">Antitiasmo</div><div class="ibox-body">No solo no creer, sino <strong>oponerse activamente</strong> a la religión como institución. Considerada dañina para la razón, la libertad y el progreso humano.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="quote-box at">
+          <div class="quote-text">"La ausencia de evidencia no es evidencia de ausencia, pero si la evidencia debería existir y no existe, eso sí es evidencia de ausencia." — Carl Sagan, astrónomo y divulgador científico.</div>
+          <div class="quote-src">Fuente: Carl Sagan, "El Mundo y sus Demonios" (1995)</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="belief-row">
+          <div class="belief-item"><div class="belief-label">País más ateo</div><div class="belief-val">China (68% se declaran ateos en encuestas). El gobierno promueve el ateísmo.</div></div>
+          <div class="belief-item"><div class="belief-label">Europa</div><div class="belief-val">Suecia (46–85%), Noruega (31–72%), Dinamarca (43–80%) son los países más seculares.</div></div>
+          <div class="belief-item"><div class="belief-label">72.8%</div><div class="belief-val">de los filósofos profesionales se declaran ateos (encuesta Chalmers–Bourget, 2014)</div></div>
+          <div class="belief-item"><div class="belief-label">Tendencia</div><div class="belief-val">Ateísmo en descenso global (-0.12%/año). Pero "no afiliados" crecen en Europa y EE.UU.</div></div>
+          <div class="belief-item"><div class="belief-label">Vida tras la muerte</div><div class="belief-val">Generalmente: nada. La conciencia cesa con la muerte biológica.</div></div>
+          <div class="belief-item"><div class="belief-label">Moral sin Dios</div><div class="belief-val">Ética basada en empatía, contrato social, bienestar y evolución (ética evolucionista)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════ NIGERIA ════════════ -->
+<section id="nigeria">
+  <div class="wrap">
+    <div class="ng reveal">
+      <span class="section-tag">🌿 Religión Tradicional de Nigeria</span>
+      <h2 class="section-title">La espiritualidad de la tierra</h2>
+      <p class="section-intro">Nigeria alberga cientos de sistemas espirituales tradicionales. Los más estudiados son el Yorùbá (Ìṣẹ̀ṣe), el Igbo y las tradiciones Hausa-Fulani. Son filosofías vivas que coexisten con el islam y el cristianismo.</p>
+    </div>
+
+    <div class="deep ng">
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#86efac;letter-spacing:-0.02em">🌍 Contexto: Nigeria hoy</h3>
+        <div class="info-grid">
+          <div class="ibox"><div class="ibox-title">Composición religiosa</div><div class="ibox-body">~50% musulmanes (norte) · ~48% cristianos (sur) · 2–10% religión tradicional <strong>declarada</strong>. Sin embargo, millones practican elementos tradicionales junto a su fe oficial.</div></div>
+          <div class="ibox"><div class="ibox-title">Grupos étnicos principales</div><div class="ibox-body"><strong>Hausa-Fulani</strong> (norte, mayoritariamente musulmanes) · <strong>Yorùbá</strong> (suroeste, diverso) · <strong>Igbo</strong> (sureste, mayoritariamente cristiano) · + 250 grupos étnicos más.</div></div>
+          <div class="ibox"><div class="ibox-title">Diáspora</div><div class="ibox-body">La religión yoruba se exportó al Nuevo Mundo durante la trata de esclavos. Hoy existe bajo los nombres de <strong>Santería</strong> (Cuba), <strong>Candomblé</strong> (Brasil), <strong>Trinidad Orisha</strong> y <strong>Umbanda</strong>.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#86efac;letter-spacing:-0.02em">⊕ Creencias centrales: Tradición Yorùbá (Ìṣẹ̀ṣe)</h3>
+        <div class="info-grid">
+          <div class="ibox"><div class="ibox-title">Olodumare / Olorun</div><div class="ibox-body">El Dios Supremo, creador de todo. Es <strong>trascendente y remoto</strong> — no se le dirige culto directamente. Es de género neutro ("they"). Origen de toda energía y existencia.</div></div>
+          <div class="ibox"><div class="ibox-title">Orishas (divinidades)</div><div class="ibox-body">Divinidades intermediarias, cada una con dominio sobre un elemento: <strong>Shango</strong> (rayo y justicia), <strong>Yemoja</strong> (océano y maternidad), <strong>Ogun</strong> (hierro y guerra), <strong>Oshun</strong> (amor y ríos), <strong>Obatala</strong> (creación y sabiduría).</div></div>
+          <div class="ibox"><div class="ibox-title">Ashe (energía vital)</div><div class="ibox-body">Fuerza universal que todo lo impregna — humanos, naturaleza, espíritus. Similar al Chi chino o al Prana hindú. Es la base de todo poder espiritual y creativo. <strong>"La palabra empoderada que debe cumplirse."</strong></div></div>
+          <div class="ibox"><div class="ibox-title">Ifá — el oráculo</div><div class="ibox-body">Sistema de <strong>adivinación sagrado</strong> declarado Patrimonio de la Humanidad por la UNESCO en 2005. El Babalawo (sacerdote) interpreta los mensajes de los Orishas. Usa el opon-Ifá (tablero), 16 nueces de palma sagradas y el corpus de 256 Odù.</div></div>
+          <div class="ibox"><div class="ibox-title">Ayanmo (destino)</div><div class="ibox-body">Cada persona elige su <strong>destino antes de nacer</strong> en el cielo. En la vida terrena, el Ori (cabeza divina interior) guía a cada individuo hacia ese destino. La libertad y el destino coexisten.</div></div>
+          <div class="ibox"><div class="ibox-title">Veneración de Ancestros</div><div class="ibox-body">Los muertos no desaparecen — <strong>continúan activos en el mundo espiritual</strong>. Se les ofrecen comidas, libaciones y rituales para mantener su protección. El Egungun (culto mascarada) los invoca ceremonialmente.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#86efac;letter-spacing:-0.02em">🌿 Tradición Igbo</h3>
+        <div class="info-grid">
+          <div class="ibox"><div class="ibox-title">Chukwu / Chineke</div><div class="ibox-body">El Dios supremo Igbo, creador y sustentador del universo. Se le considera fuente de todo bien. También remoto — los espíritus intermediarios (Mmuo) conectan al hombre con lo divino.</div></div>
+          <div class="ibox"><div class="ibox-title">Chi personal</div><div class="ibox-body">Cada persona tiene su <strong>Chi</strong>, un espíritu guardián personal. El proverbio Igbo dice: "Onye kwe, Chi ya ekwe" — "Si una persona acepta, su Chi acepta." La voluntad y el destino personal están interconectados.</div></div>
+          <div class="ibox"><div class="ibox-title">Reencarnación</div><div class="ibox-body">Los Igbo creen que los <strong>ancestros reencaman en los recién nacidos</strong> de la familia. El niño puede llevar el nombre del ancestro para honrarlo y facilitar su retorno espiritual.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="quote-box ng">
+          <div class="quote-text">"Cada ser vivo contiene Ashe — la energía divina que permite que todo exista y se mueva. El Babalawo no adivina, escucha lo que ya está escrito en el cosmos." — Principio de la tradición Ifá Yorùbá.</div>
+          <div class="quote-src">Fuente: Corpus Ifá, declarado Patrimonio Inmaterial de la UNESCO (2005)</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="belief-row">
+          <div class="belief-item"><div class="belief-label">Texto sagrado</div><div class="belief-val">Corpus Ifá (oral/escrito) + mitos de creación orales de cada grupo étnico</div></div>
+          <div class="belief-item"><div class="belief-label">Sacerdotes</div><div class="belief-val">Babalawo (Yorùbá), Dibia (Igbo) — mediadores entre humanos y lo divino</div></div>
+          <div class="belief-item"><div class="belief-label">Festival importante</div><div class="belief-val">Osun-Osogbo: decenas de miles de visitantes cada año. Patrimonio UNESCO.</div></div>
+          <div class="belief-item"><div class="belief-label">Visión del tiempo</div><div class="belief-val">Cíclico — vida, muerte y reencarnación como proceso continuo y sagrado</div></div>
+          <div class="belief-item"><div class="belief-label">Naturaleza</div><div class="belief-val">No hay separación entre lo sagrado y lo natural. Todo es espiritual.</div></div>
+          <div class="belief-item"><div class="belief-label">Influencia global</div><div class="belief-val">100M+ practicantes entre África y la diáspora americana (Candomblé, Santería)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════ ORTODOXA ════════════ -->
+<section id="ortodoxa">
+  <div class="wrap">
+    <div class="or reveal">
+      <span class="section-tag">☦ Ortodoxia Oriental</span>
+      <h2 class="section-title">La fe ancestral de Bizancio</h2>
+      <p class="section-intro">La segunda denominación cristiana más grande del mundo. La iglesia que preservó el griego, los iconos y la teología de los 7 Concilios Ecuménicos durante casi 2.000 años.</p>
+    </div>
+
+    <div class="deep or">
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#fda4af;letter-spacing:-0.02em">📜 Historia: De Bizancio al mundo moderno</h3>
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-year" style="color:#f43f5e">33 – 325 d.C.</div><div class="tl-text">La Iglesia primitiva unida crece en el Imperio Romano. Los primeros Patriarcados: Roma, Alejandría, Antioquía, Jerusalén. Persecución y luego tolerancia bajo Constantino.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f43f5e">325–787 — Los 7 Concilios</div><div class="tl-text">Los Concilios Ecuménicos definen la doctrina: Trinidad (Nicea, 325), naturaleza de Cristo (Calcedonia, 451), veneración de iconos (Nicea II, 787). La Ortodoxia se ancla en estos concilios.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f43f5e">1054 — Gran Cisma</div><div class="tl-text">El Patriarca de Constantinopla y el Papa de Roma se excomulgan mutuamente. La disputa clave: el <strong>Filioque</strong> ("y del Hijo") añadido unilateralmente al Credo Niceno por Roma. También: la autoridad papal.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f43f5e">863–988 — Expansión eslava</div><div class="tl-text">Los misioneros Cirilo y Metodio crean el alfabeto cirílico para difundir el evangelio. Bulgaria (864) y Rusia (988) adoptan el Ortodoxismo. La Iglesia Ortodoxa Rusa se convierte en la más grande del mundo.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f43f5e">1453 — Caída de Constantinopla</div><div class="tl-text">El Imperio Otomano conquista Constantinopla. El Patriarcado sobrevive bajo control musulmán. Rusia se convierte en "la Tercera Roma", reforzando su papel central en la Ortodoxia global.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f43f5e">s. XX — Persecución soviética</div><div class="tl-text">Los regímenes comunistas destruyeron miles de iglesias, ejecutaron al clero y prohibieron la práctica religiosa. Los mártires ortodoxos "se cuentan por decenas de millones" según historiadores. Resurgimiento desde 1990.</div></div>
+          <div class="tl-item"><div class="tl-year" style="color:#f43f5e">Hoy · 2024</div><div class="tl-text">~260 millones de fieles. 15 Iglesias autocéfalas (Rusia, Grecia, Serbia, Rumanía, Etiopía, etc.). La Iglesia Ortodoxa Rusa es la mayor con ~40–80M fieles. La Ortodoxa Etíope es la más antigua y grande de África.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin:40px 0 20px;color:#fda4af;letter-spacing:-0.02em">☦ Teología y prácticas distintivas</h3>
+        <div class="info-grid">
+          <div class="ibox"><div class="ibox-title">Theosis (deificación)</div><div class="ibox-body">Concepto central: el ser humano puede <strong>participar en la naturaleza divina de Dios</strong>. No es adorar a un juez, sino unirse a Dios. "Dios se hizo hombre para que el hombre pueda convertirse en Dios." (San Atanasio)</div></div>
+          <div class="ibox"><div class="ibox-title">Los Santos Iconos</div><div class="ibox-body">Los iconos no son ídolos, son <strong>ventanas a lo divino</strong>. Pintar un icono es un acto de oración. El Séptimo Concilio (787) distinguió entre adoración (solo a Dios) y veneración (a iconos y santos). Presentes en el 90% de los hogares ortodoxos europeos.</div></div>
+          <div class="ibox"><div class="ibox-title">Liturgia Divina</div><div class="ibox-body">El servicio principal dura <strong>2–3 horas</strong>. Se canta íntegramente, sin instrumentos musicales (excepto en algunas tradiciones). Usa el texto de Juan Crisóstomo (s. IV). Todos participan de pie como norma.</div></div>
+          <div class="ibox"><div class="ibox-title">Sin Papa</div><div class="ibox-body">No existe un equivalente al Papa. El Patriarca de Constantinopla es "primero entre iguales" pero sin autoridad sobre otras iglesias. Cada iglesia nacional es <strong>autocéfala</strong> (autogobernada).</div></div>
+          <div class="ibox"><div class="ibox-title">Filioque — la gran disputa</div><div class="ibox-body">Roma añadió al Credo que el Espíritu Santo procede "del Padre <strong>y del Hijo</strong> (filioque)". Para la Ortodoxia, esto es una adición ilegítima que distorsiona la teología trinitaria. Sigue sin resolverse.</div></div>
+          <div class="ibox"><div class="ibox-title">Calendario y fiestas</div><div class="ibox-body">Muchas iglesias usan el <strong>calendario juliano</strong>, por lo que la Navidad se celebra el 7 de enero. La <strong>Pascua (Pascha)</strong> es la fiesta suprema — más importante que la Navidad. Hay más de 70 fiestas y ayunos en el calendario litúrgico.</div></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="quote-box or">
+          <div class="quote-text">"Dios se hizo hombre para que el hombre pudiera convertirse en Dios." — San Atanasio de Alejandría (s. IV). Esta frase resume el concepto de theosis, corazón de la teología ortodoxa.</div>
+          <div class="quote-src">Fuente: San Atanasio — De Incarnatione Verbi</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="belief-row">
+          <div class="belief-item"><div class="belief-label">Texto sagrado</div><div class="belief-val">Biblia (Septuaginta en AT) + Sagrada Tradición + Padres de la Iglesia</div></div>
+          <div class="belief-item"><div class="belief-label">Sacramentos</div><div class="belief-val">7 Misterios: Bautismo, Crisma, Eucaristía, Confesión, Matrimonio, Unción, Sacerdocio</div></div>
+          <div class="belief-item"><div class="belief-label">Sacerdocio</div><div class="belief-val">Casado y masculino para presbíteros. Los obispos deben ser célibes (monjes).</div></div>
+          <div class="belief-item"><div class="belief-label">Vida tras la muerte</div><div class="belief-val">Paraíso o Hades (no Purgatorio). Juicio final. Sin separación de cielo e infierno previa al Juicio.</div></div>
+          <div class="belief-item"><div class="belief-label">Países principales</div><div class="belief-val">Rusia (~40–80M), Etiopía (~40M), Rumanía (18M), Grecia (10M), Serbia (8M)</div></div>
+          <div class="belief-item"><div class="belief-label">Práctica real</div><div class="belief-val">Solo 6% de ortodoxos rusos asiste a misa semanalmente. 90% de hogares tienen iconos.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ════════════ TABLA COMPARATIVA ════════════ -->
+<section id="comparativa" class="comp-section">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="section-tag" style="color:var(--muted)">Análisis</span>
+      <h2 class="section-title">Tabla comparativa completa</h2>
+      <p class="section-intro">Las 5 tradiciones cara a cara en los aspectos más importantes de cualquier sistema de creencias o visión del mundo.</p>
+    </div>
+
+    <div class="comp-scroll reveal">
+      <table class="comp">
+        <thead>
+          <tr>
+            <th>Aspecto</th>
+            <th><span class="dot dot-is"></span><span class="ct-is">Islam</span></th>
+            <th><span class="dot dot-cr"></span><span class="ct-cr">Cristiano</span></th>
+            <th><span class="dot dot-at"></span><span class="ct-at">Ateísmo</span></th>
+            <th><span class="dot dot-ng"></span><span class="ct-ng">Nigeria</span></th>
+            <th><span class="dot dot-or"></span><span class="ct-or">Ortodoxa</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Adherentes globales</td><td class="ct-is">~2.000M (26%)</td><td class="ct-cr">~2.600M (32%)</td><td class="ct-at">~500M–1.1B</td><td class="ct-ng">100M+ (diáspora)</td><td class="ct-or">~260M</td></tr>
+          <tr><td>Fundación / Origen</td><td class="ct-is">610 d.C. · Arabia</td><td class="ct-cr">~33 d.C. · Palestina</td><td class="ct-at">Antigüedad clásica</td><td class="ct-ng">Milenaria · Nigeria</td><td class="ct-or">33 d.C. · diferenciada en 1054</td></tr>
+          <tr><td>Texto sagrado</td><td class="ct-is">Corán + Hadices</td><td class="ct-cr">Biblia (AT + NT)</td><td class="ct-at">Ninguno</td><td class="ct-ng">Corpus Ifá (oral)</td><td class="ct-or">Biblia + Sagrada Tradición</td></tr>
+          <tr><td>Concepto de Dios</td><td class="ct-is">Alá único, sin forma</td><td class="ct-cr">Trinidad (3 en 1)</td><td class="ct-at">Sin deidades</td><td class="ct-ng">Olodumare + Orishas</td><td class="ct-or">Trinidad (igual al cristiano)</td></tr>
+          <tr><td>Figura central</td><td class="ct-is">Profeta Mahoma</td><td class="ct-cr">Jesucristo (Dios hecho hombre)</td><td class="ct-at">Ninguna figura única</td><td class="ct-ng">Orishas + Babalawo</td><td class="ct-or">Jesucristo + Santos / Theotokos</td></tr>
+          <tr><td>Salvación / Liberación</td><td class="ct-is">Obediencia a Alá y sus mandatos</td><td class="ct-cr">Fe en Cristo (+ sacramentos)</td><td class="ct-at">No aplica · vida terrenal</td><td class="ct-ng">Cumplir el destino (Ayanmo)</td><td class="ct-or">Theosis — unión con Dios</td></tr>
+          <tr><td>Vida tras la muerte</td><td class="ct-is">Paraíso / Infierno según obras</td><td class="ct-cr">Cielo / Infierno / Purgatorio</td><td class="ct-at">Generalmente nada (fin de la conciencia)</td><td class="ct-ng">Ciclo de reencarnación</td><td class="ct-or">Paraíso / Hades · Juicio final</td></tr>
+          <tr><td>Lugar de culto</td><td class="ct-is">Mezquita (masjid)</td><td class="ct-cr">Iglesia / Catedral / Templo</td><td class="ct-at">No aplica (algunos: "Sunday Assembly")</td><td class="ct-ng">Santuarios / naturaleza / hogar</td><td class="ct-or">Iglesia ortodoxa (iconostasio)</td></tr>
+          <tr><td>Práctica principal</td><td class="ct-is">5 oraciones diarias</td><td class="ct-cr">Misa dominical / oración</td><td class="ct-at">Pensamiento crítico, ciencia</td><td class="ct-ng">Ifá, ofrendas, rituales</td><td class="ct-or">Liturgia Divina (2–3 horas)</td></tr>
+          <tr><td>Ayuno</td><td class="ct-is">Ramadán (1 mes/año)</td><td class="ct-cr">Cuaresma (varía por tradición)</td><td class="ct-at">No religioso</td><td class="ct-ng">Rituales específicos de purificación</td><td class="ct-or">Gran Cuaresma (50 días) + 3 más</td></tr>
+          <tr><td>Postura sobre ciencia</td><td class="ct-is">Generalmente compatible; edad de oro científica</td><td class="ct-cr">Variable: aceptación a negación del evolucionismo</td><td class="ct-at">Ciencia como única vía de conocimiento</td><td class="ct-ng">Cosmovisión espiritual integrada</td><td class="ct-or">Generalmente crítica a modernidad</td></tr>
+          <tr><td>Moral y ética</td><td class="ct-is">Sharia y hadices</td><td class="ct-cr">Mandamientos + Evangelio</td><td class="ct-at">Ética naturalista / contractualismo</td><td class="ct-ng">Equilibrio con naturaleza y ancestros</td><td class="ct-or">Tradición patrística</td></tr>
+          <tr><td>Visión de Jesús</td><td class="ct-is">Profeta (Isa), no Dios</td><td class="ct-cr">Hijo de Dios / el Mesías</td><td class="ct-at">Personaje histórico, no sobrenatural</td><td class="ct-ng">No relevante en el sistema</td><td class="ct-or">Dios encarnado, idéntico al catolicismo</td></tr>
+          <tr><td>Crecimiento anual</td><td class="ct-is">+1.8% (el más alto)</td><td class="ct-cr">+1.08%</td><td class="ct-at">-0.12% (en descenso)</td><td class="ct-ng">Datos limitados</td><td class="ct-or">+0.6% (recuperación post-soviet)</td></tr>
+          <tr><td>Región de concentración</td><td class="ct-is">Medio Oriente, S. Asia, África</td><td class="ct-cr">Américas, África, Europa</td><td class="ct-at">China, Europa nórdica, EE.UU.</td><td class="ct-ng">Nigeria + diáspora americana</td><td class="ct-or">Europa del Este, Rusia, Etiopía</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Barras de población -->
+    <div class="pop-section reveal">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:8px;letter-spacing:-0.02em">Escala en millones de personas</h3>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:24px">Comparación visual de adherentes · Fuentes: Pew Research, CSGC, Gordon-Conwell, 2024</p>
+      <div class="bar-list">
+        <div class="bar-item">
+          <div class="bar-label"><span class="dot dot-cr"></span>Cristianismo</div>
+          <div class="bar-track"><div class="bar-fill" style="width:93%;background:linear-gradient(90deg,#1d4ed8,#3b82f6)"></div></div>
+          <div class="bar-num">2.600M</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span class="dot dot-is"></span>Islam</div>
+          <div class="bar-track"><div class="bar-fill" style="width:72%;background:linear-gradient(90deg,#b45309,#f59e0b)"></div></div>
+          <div class="bar-num">2.000M</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span class="dot dot-at"></span>No afiliados</div>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div></div>
+          <div class="bar-num">~1.100M</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span class="dot dot-or"></span>Ortodoxa</div>
+          <div class="bar-track"><div class="bar-fill" style="width:9.5%;background:linear-gradient(90deg,#be123c,#f43f5e)"></div></div>
+          <div class="bar-num">260M</div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-label"><span class="dot dot-ng"></span>Trad. Nigeria</div>
+          <div class="bar-track"><div class="bar-fill" style="width:5%;background:linear-gradient(90deg,#15803d,#22c55e)"></div></div>
+          <div class="bar-num">100M+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vida tras la muerte -->
+    <div class="reveal" style="margin-top:72px">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:24px;letter-spacing:-0.02em">¿Qué pasa después de morir? — Las 5 respuestas</h3>
+      <div class="after-grid">
+        <div class="after-card" style="border-color:rgba(245,158,11,0.2)">
+          <div class="after-icon">🕌</div>
+          <div class="after-name" style="color:#fbbf24">Islam</div>
+          <div class="after-desc">Barzaj (estado intermedio) → Día del Juicio → <strong>Janna</strong> (Paraíso de jardines y ríos) o <strong>Jahannam</strong> (Infierno). Determinado por fe + obras.</div>
+        </div>
+        <div class="after-card" style="border-color:rgba(59,130,246,0.2)">
+          <div class="after-icon">✝️</div>
+          <div class="after-name" style="color:#93c5fd">Cristiano</div>
+          <div class="after-desc"><strong>Cielo</strong> (unión con Dios) o <strong>Infierno</strong> (separación eterna). Catolicismo añade el <strong>Purgatorio</strong> como purificación temporal.</div>
+        </div>
+        <div class="after-card" style="border-color:rgba(167,139,250,0.2)">
+          <div class="after-icon">⚛️</div>
+          <div class="after-name" style="color:#c4b5fd">Ateísmo</div>
+          <div class="after-desc">Mayoritariamente: <strong>cese total de la conciencia</strong>. La identidad personal desaparece con el cerebro. Algunos ateos creen en la continuidad de la materia/energía.</div>
+        </div>
+        <div class="after-card" style="border-color:rgba(34,197,94,0.2)">
+          <div class="after-icon">🌿</div>
+          <div class="after-name" style="color:#86efac">Nigeria</div>
+          <div class="after-desc"><strong>Reencarnación</strong> — el alma regresa a la familia. Los ancestros permanecen activos en el mundo espiritual, guiando y protegiendo a sus descendientes.</div>
+        </div>
+        <div class="after-card" style="border-color:rgba(244,63,94,0.2)">
+          <div class="after-icon">☦️</div>
+          <div class="after-name" style="color:#fda4af">Ortodoxa</div>
+          <div class="after-desc">El alma va a <strong>Paraíso o Hades</strong> (no Purgatorio). En el Juicio Final, cuerpo y alma se reunirán. Las oraciones de los vivos pueden ayudar a los difuntos.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Textos sagrados -->
+    <div class="reveal" style="margin-top:72px">
+      <h3 style="font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:8px;letter-spacing:-0.02em">Textos y fuentes sagradas</h3>
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:24px">Cada tradición fundamenta su cosmovisión en diferentes tipos de autoridad textual o espiritual</p>
+      <div class="texts-row">
+        <div class="text-card" style="border-color:rgba(245,158,11,0.2)">
+          <div class="text-name" style="color:#fbbf24">El Corán</div>
+          <div class="text-rel" style="color:rgba(245,158,11,0.5)">Islam</div>
+          <div class="text-desc">114 suras, ~6.236 aleyas. Considerado la palabra literal de Dios dictada a Mahoma. Se recita en árabe clásico. Acompañado por los Hadices (dichos del Profeta).</div>
+        </div>
+        <div class="text-card" style="border-color:rgba(59,130,246,0.2)">
+          <div class="text-name" style="color:#93c5fd">La Biblia</div>
+          <div class="text-rel" style="color:rgba(59,130,246,0.5)">Cristiano</div>
+          <div class="text-desc">66–73 libros (varía por denominación). Antiguo Testamento compartido con el judaísmo + Nuevo Testamento. Evangelios, epístolas, Apocalipsis.</div>
+        </div>
+        <div class="text-card" style="border-color:rgba(167,139,250,0.2)">
+          <div class="text-name" style="color:#c4b5fd">La ciencia y la razón</div>
+          <div class="text-rel" style="color:rgba(167,139,250,0.5)">Ateísmo</div>
+          <div class="text-desc">No hay texto sagrado. La autoridad reside en la evidencia empírica, el método científico y el consenso racional. Obras influyentes: Darwin, Russell, Dawkins.</div>
+        </div>
+        <div class="text-card" style="border-color:rgba(34,197,94,0.2)">
+          <div class="text-name" style="color:#86efac">Corpus Ifá</div>
+          <div class="text-rel" style="color:rgba(34,197,94,0.5)">Nigeria (Yorùbá)</div>
+          <div class="text-desc">256 Odù — colección de sabiduría oral de miles de años. Declarado Patrimonio Inmaterial de la Humanidad por la UNESCO en 2005. El Babalawo lo memoriza y transmite.</div>
+        </div>
+        <div class="text-card" style="border-color:rgba(244,63,94,0.2)">
+          <div class="text-name" style="color:#fda4af">Biblia + Tradición</div>
+          <div class="text-rel" style="color:rgba(244,63,94,0.5)">Ortodoxa</div>
+          <div class="text-desc">La Biblia (Septuaginta en AT) + Sagrada Tradición (Padres de la Iglesia, 7 Concilios, liturgia). La Tradición tiene autoridad igual a la Escritura. Sin "solo scriptura".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">FÉ MUNDIAL</div>
+  <p style="color:var(--dim);font-size:0.88rem;margin-bottom:12px">Una comparativa informativa y equilibrada de cinco visiones del mundo</p>
+  <div class="footer-src">
+    Fuentes: Pew Research Center (2024–2025) · Center for the Study of Global Christianity, Gordon-Conwell Theological Seminary ·
+    Encyclopaedia Britannica · Wikipedia (Islam, Yoruba religion, Eastern Orthodoxy, Atheism) · UNESCO Patrimonio Inmaterial ·
+    Population Education · World Population Review · History.com · Guardian Nigeria
+  </div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(e=>{
+  e.forEach(el=>{if(el.isIntersecting)el.target.classList.add('in')})
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
